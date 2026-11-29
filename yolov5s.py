@@ -210,7 +210,7 @@ class YoLov5TRT(object):
         boxes = self.xywh2xyxy(origin_h, origin_w, boxes)
 
         indices = torchvision.ops.nms(boxes, scores, iou_threshold=IOU_THRESHOLD).cpu()
-        result_boxes = boxes[indices, :].cpu().numpy().astype(np.int)
+        result_boxes = boxes[indices, :].cpu().numpy().astype(int)
         result_scores = scores[indices].cpu().numpy()
         result_classid = classid[indices].cpu().numpy()
         return result_boxes, result_scores, result_classid
